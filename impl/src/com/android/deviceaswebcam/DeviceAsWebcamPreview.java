@@ -88,7 +88,6 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
     private static final int ROTATION_ANIMATION_DURATION_MS = 300;
 
     private final Executor mThreadExecutor = Executors.newFixedThreadPool(2);
-    private final ConditionVariable mWebcamControllerReady = new ConditionVariable();
 
     private boolean mTextureViewSetup = false;
     private Size mPreviewSize;
@@ -170,51 +169,7 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
                                             TAG,
                                             "onSurfaceTextureAvailable " + width + " x " + height);
                                 }
-                                mWebcamControllerReady.block();
-
-                                if (!mTextureViewSetup) {
-                                    setupTextureViewLayout();
-                                }
-
-                                if (mWebcamController == null) {
-                                    return;
-                                }
-                                mWebcamController.setOnDestroyedCallback(() -> onWebcamDestroyed());
-
-                                if (mPreviewSize == null) {
-                                    return;
-                                }
-                                mWebcamController.setPreviewSurfaceTexture(
-                                        texture, mPreviewSize, mPreviewSizeChangeListener);
-                                List<CameraId> availableCameraIds =
-                                        mWebcamController.getAvailableCameraIds();
-                                if (availableCameraIds != null && availableCameraIds.size() > 1) {
-                                    setupSwitchCameraSelector();
-                                    mToggleCameraButton.setVisibility(View.VISIBLE);
-                                    if (canToggleCamera()) {
-                                        mToggleCameraButton.setOnClickListener(v -> toggleCamera());
-                                    } else {
-                                        mToggleCameraButton.setOnClickListener(
-                                                v ->
-                                                        mCameraPickerDialog.show(
-                                                                getSupportFragmentManager(),
-                                                                "CameraPickerDialog"));
-                                    }
-                                    mToggleCameraButton.setOnLongClickListener(
-                                            v -> {
-                                                mCameraPickerDialog.show(
-                                                        getSupportFragmentManager(),
-                                                        "CameraPickerDialog");
-                                                return true;
-                                            });
-                                } else {
-                                    mToggleCameraButton.setVisibility(View.GONE);
-                                }
-                                rotateUiByRotationDegrees(mWebcamController.getCurrentRotation());
-                                mWebcamController.setRotationUpdateListener(
-                                        rotation -> {
-                                            rotateUiByRotationDegrees(rotation);
-                                        });
+                                initializePreviewAndControls();
                             });
                 }
 
@@ -251,9 +206,11 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
                         Log.v(TAG, "Got Fg service");
                     }
                     if (service != null) {
-                        mWebcamController = service.getWebcamControllerImpl();
+                        runOnUiThread(() -> {
+                            mWebcamController = service.getWebcamControllerImpl();
+                            initializePreviewAndControls();
+                        });
                     }
-                    mWebcamControllerReady.open();
                 }
 
                 @Override
@@ -747,23 +704,71 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
         // a camera and start preview from here (otherwise, we wait until the surface is ready in
         // the SurfaceTextureListener).
         if (mTextureView.isAvailable()) {
-            mWebcamControllerReady.block();
-            if (!mTextureViewSetup) {
-                setupTextureViewLayout();
-                mTextureViewSetup = true;
-            }
-            if (mWebcamController != null && mPreviewSize != null) {
-                mWebcamController.setPreviewSurfaceTexture(
-                        mTextureView.getSurfaceTexture(), mPreviewSize, mPreviewSizeChangeListener);
-                rotateUiByRotationDegrees(mWebcamController.getCurrentRotation());
-                mWebcamController.setRotationUpdateListener(
-                        rotation -> runOnUiThread(() -> rotateUiByRotationDegrees(rotation)));
-                mZoomController.setZoomRatio(
-                        mWebcamController.getZoomRatio(), ZoomController.ZOOM_UI_TOGGLE_MODE);
-            }
+            initializePreviewAndControls();
         } else {
             mTextureView.setSurfaceTextureListener(mSurfaceTextureListener);
         }
+    }
+
+    private void initializePreviewAndControls() {
+        if (mWebcamController == null) {
+            if (VERBOSE) {
+                Log.v(TAG, "initializePreviewAndControls: WebcamController not ready yet.");
+            }
+            return;
+        }
+        if (!mTextureView.isAvailable()) {
+            if (VERBOSE) {
+                Log.v(TAG, "initializePreviewAndControls: TextureView is not available yet.");
+            }
+            return;
+        }
+
+        if (!mTextureViewSetup) {
+            setupTextureViewLayout();
+            mTextureViewSetup = true;
+        }
+
+        mWebcamController.setOnDestroyedCallback(() -> onWebcamDestroyed());
+
+        if (mPreviewSize == null) {
+            Log.e(TAG, "initializePreviewAndControls: mPreviewSize is null despite layout setup.");
+            return;
+        }
+
+        mWebcamController.setPreviewSurfaceTexture(
+                mTextureView.getSurfaceTexture(), mPreviewSize, mPreviewSizeChangeListener);
+
+        List<CameraId> availableCameraIds = mWebcamController.getAvailableCameraIds();
+        if (availableCameraIds != null && availableCameraIds.size() > 1) {
+            setupSwitchCameraSelector();
+            mToggleCameraButton.setVisibility(View.VISIBLE);
+            if (canToggleCamera()) {
+                mToggleCameraButton.setOnClickListener(v -> toggleCamera());
+            } else {
+                mToggleCameraButton.setOnClickListener(
+                        v ->
+                                mCameraPickerDialog.show(
+                                        getSupportFragmentManager(),
+                                        "CameraPickerDialog"));
+            }
+            mToggleCameraButton.setOnLongClickListener(
+                    v -> {
+                        mCameraPickerDialog.show(
+                                getSupportFragmentManager(),
+                                "CameraPickerDialog");
+                        return true;
+                    });
+        } else {
+            mToggleCameraButton.setVisibility(View.GONE);
+        }
+
+        rotateUiByRotationDegrees(mWebcamController.getCurrentRotation());
+        mWebcamController.setRotationUpdateListener(
+                rotation -> runOnUiThread(() -> rotateUiByRotationDegrees(rotation)));
+
+        mZoomController.setZoomRatio(
+                mWebcamController.getZoomRatio(), ZoomController.ZOOM_UI_TOGGLE_MODE);
     }
 
     @Override
