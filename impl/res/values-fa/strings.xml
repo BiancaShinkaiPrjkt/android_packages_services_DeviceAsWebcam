@@ -28,7 +28,7 @@
     <string name="hq_warning_dialog_title" msgid="2219475457173758785">"حالت کیفیت بالا"</string>
     <string name="hq_warning_dialog_content_1" msgid="4522581741851657138">"«حالت کیفیت بالا» بهینه‌سازی نیرو را برای بهبود کیفیت وب‌کم غیرفعال می‌کند. استفاده از این حالت ممکن است باعث افزایش قابل‌توجه مصرف باتری شود که می‌تواند منجر به گرم شدن دستگاه شود."</string>
     <string name="hq_warning_dialog_content_2" msgid="3916465225973908142"><b><u>"هشدار:"</u></b>" استفاده طولانی‌مدت در دماهای بالا ممکن است تأثیر نامطلوب بر سلامت باتری این دستگاه داشته باشد."</string>
-    <string name="hq_warning_dialog_dont_show_again" msgid="7673771228725839758">"دیگر نشان داده نشود"</string>
+    <string name="hq_warning_dialog_dont_show_again" msgid="7673771228725839758">"دیگر نشان ندادن"</string>
     <string name="hq_warning_dialog_button_ack" msgid="613756451667553632">"تصدیق کردن"</string>
     <string name="list_item_text_back_camera" msgid="3350389854150173621">"دوربین پشت"</string>
     <string name="list_item_text_front_camera" msgid="3031661498601814899">"دوربین جلو"</string>
