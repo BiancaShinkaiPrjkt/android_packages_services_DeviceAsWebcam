@@ -21,7 +21,6 @@ import static android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.ServiceConnection;
@@ -58,8 +57,6 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityManager;
 import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 
@@ -72,6 +69,7 @@ import androidx.window.layout.WindowMetricsCalculator;
 import com.android.DeviceAsWebcam.R;
 import com.android.deviceaswebcam.utils.UserPrefs;
 import com.android.deviceaswebcam.view.CameraPickerDialog;
+import com.android.deviceaswebcam.view.HqWarningDialog;
 import com.android.deviceaswebcam.view.ZoomController;
 
 import java.util.List;
@@ -105,6 +103,7 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
 
     private ImageButton mHighQualityToggleButton;
     private boolean mIsWaitingOnHQToggle = false; // Read/Write on main thread only.
+    private HqWarningDialog mHqWarningDialog;
 
     private UserPrefs mUserPrefs;
 
@@ -460,24 +459,15 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
             return;
         }
 
-        AlertDialog alertDialog = new AlertDialog.Builder(/*context=*/ this)
-                .setCancelable(false)
-                .create();
-
-        View customView = alertDialog.getLayoutInflater().inflate(
-                R.layout.hq_dialog_warning, /*root=*/ null);
-        alertDialog.setView(customView);
-        CheckBox dontShow = customView.findViewById(R.id.hq_warning_dont_show_again_checkbox);
-        dontShow.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> mUserPrefs.storeHighQualityWarningEnabled(!isChecked));
-
-        Button ackButton = customView.findViewById(R.id.hq_warning_ack_button);
-        ackButton.setOnClickListener(v -> {
-            setHighQualityMode(true);
-            alertDialog.dismiss();
-        });
-
-        alertDialog.show();
+        if (mHqWarningDialog == null) {
+            mHqWarningDialog =
+                    new HqWarningDialog(
+                            /* context= */ this,
+                            mUserPrefs,
+                            /* onEnable= */ () -> setHighQualityMode(true),
+                            /* onCancel= */ () -> mIsWaitingOnHQToggle = false);
+        }
+        mHqWarningDialog.show();
     }
 
     private void setHighQualityMode(boolean enabled) {
@@ -786,6 +776,10 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
 
     @Override
     public void onDestroy() {
+        if (mHqWarningDialog != null) {
+            mHqWarningDialog.dismiss();
+            mHqWarningDialog = null;
+        }
         if (mAccessibilityManager != null) {
             mAccessibilityManager.removeAccessibilityServicesStateChangeListener(
                     mAccessibilityListener);

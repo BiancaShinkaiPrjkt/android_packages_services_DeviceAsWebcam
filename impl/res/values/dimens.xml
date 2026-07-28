@@ -55,13 +55,10 @@
 
     <dimen name="root_view_padding_top_min">10dp</dimen>
 
-    <dimen name="list_item_camera_item_start_margin">32dp</dimen>
     <dimen name="list_item_drawable_padding">4dp</dimen>
     <dimen name="list_item_icon_size">32dp</dimen>
     <dimen name="list_item_indent_offset">32dp</dimen>
     <dimen name="list_item_radio_button_margin">8dp</dimen>
-
-    <dimen name="checkbox_padding">8dp</dimen>
 
     <dimen name="ui_controls_margin_top">16dp</dimen>
     <dimen name="ui_controls_margin_bottom">40dp</dimen>
@@ -70,4 +67,7 @@
     <dimen name="ui_controls_button_margin_zoom">50dp</dimen>
 
     <dimen name="hq_button_min_touch_target_size">48dp</dimen>
+    <dimen name="hq_warning_dialog_button_margin">8dp</dimen>
+    <dimen name="hq_warning_dialog_button_height">48dp</dimen>
+    <dimen name="hq_warning_dialog_button_corner_radius">24dp</dimen>
 </resources>
