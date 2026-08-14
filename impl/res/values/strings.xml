@@ -58,4 +58,7 @@
     <string name="list_item_text_unknown_camera">Unknown camera</string>
     <!-- Accessibility description for the OK button -->
     <string name="camera_options_list_description">Available camera options</string>
+
+    <!-- Strings for Zoom Toggle Bar -->
+    <string name="zoom_toggle_multiplication_symbol">×</string>
 </resources>
