@@ -39,4 +39,6 @@
     <string name="list_item_text_other_camera" msgid="630573588657548196">"වෙනත් කැමරාවක්"</string>
     <string name="list_item_text_unknown_camera" msgid="2974439335941064529">"නොදන්නා කැමරාව"</string>
     <string name="camera_options_list_description" msgid="8510354071701517452">"ලබා ගත හැකි කැමරා විකල්ප"</string>
+    <!-- no translation found for zoom_toggle_multiplication_symbol (2316673421738274435) -->
+    <skip />
 </resources>
