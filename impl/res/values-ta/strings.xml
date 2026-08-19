@@ -39,6 +39,5 @@
     <string name="list_item_text_other_camera" msgid="630573588657548196">"மற்ற கேமரா"</string>
     <string name="list_item_text_unknown_camera" msgid="2974439335941064529">"அறியப்படாத கேமரா"</string>
     <string name="camera_options_list_description" msgid="8510354071701517452">"கிடைக்கக்கூடிய கேமரா விருப்பங்கள்"</string>
-    <!-- no translation found for zoom_toggle_multiplication_symbol (2316673421738274435) -->
-    <skip />
+    <string name="zoom_toggle_multiplication_symbol" msgid="2316673421738274435">"×"</string>
 </resources>
