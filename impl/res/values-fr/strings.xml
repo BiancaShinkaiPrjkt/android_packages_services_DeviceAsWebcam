@@ -39,6 +39,5 @@
     <string name="list_item_text_other_camera" msgid="630573588657548196">"Autre caméra"</string>
     <string name="list_item_text_unknown_camera" msgid="2974439335941064529">"Caméra inconnue"</string>
     <string name="camera_options_list_description" msgid="8510354071701517452">"Options de caméras disponibles"</string>
-    <!-- no translation found for zoom_toggle_multiplication_symbol (2316673421738274435) -->
-    <skip />
+    <string name="zoom_toggle_multiplication_symbol" msgid="2316673421738274435">"×"</string>
 </resources>
