@@ -29,7 +29,6 @@ import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -51,7 +50,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.TextureView;
-import android.view.TouchDelegate;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -363,38 +361,6 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
                 break;
         }
 
-        // Ensure the touch target of HQ button is at least the required size.
-        View hqButtonParent = (View) mHighQualityToggleButton.getParent();
-        // Post to the parent so we get an accurate number from getHitRect.
-        hqButtonParent.post(
-                () -> {
-                    int minSize =
-                            getResources()
-                                    .getDimensionPixelSize(R.dimen.hq_button_min_touch_target_size);
-                    Rect hitRect = new Rect();
-                    mHighQualityToggleButton.getHitRect(hitRect);
-
-                    int hitHeight = hitRect.height();
-                    int hitWidth = hitRect.width();
-
-                    if (hitHeight < minSize) {
-                        // Clamp to a minimum of 1, so we're never smaller than the required size
-                        int padding = Math.max((minSize - hitHeight) / 2, 1);
-                        hitRect.top -= padding;
-                        hitRect.bottom += padding;
-                    }
-
-                    if (hitWidth < minSize) {
-                        // Clamp to a minimum of 1, so we're never smaller than the required size
-                        int padding = Math.max((minSize - hitWidth / 2), 1);
-                        hitRect.left -= padding;
-                        hitRect.right += padding;
-                    }
-
-                    hqButtonParent.setTouchDelegate(
-                            new TouchDelegate(hitRect, mHighQualityToggleButton));
-                });
-
         // subscribe to layout changes of the texture view container so we can
         // resize the texture view once the container has been drawn with the new
         // margins
@@ -534,15 +500,23 @@ public class DeviceAsWebcamPreview extends FragmentActivity {
     }
 
     private void updateHighQualityButtonState(boolean highQualityModeEnabled) {
-        int img = highQualityModeEnabled ?
-                R.drawable.ic_high_quality_on : R.drawable.ic_high_quality_off;
-        mHighQualityToggleButton.setImageResource(img);
+        int icon =
+                highQualityModeEnabled
+                        ? R.drawable.ic_high_quality_on
+                        : R.drawable.ic_high_quality_off;
+        int background =
+                highQualityModeEnabled
+                        ? R.drawable.ic_high_quality_on_bg
+                        : R.drawable.ic_high_quality_off_bg;
+        mHighQualityToggleButton.setImageResource(icon);
+        mHighQualityToggleButton.setBackgroundResource(background);
 
         // NOTE: This is "flipped" because if High Quality mode is enabled, we want the content
         // description to say that it will be disabled when the button is pressed.
-        int contentDesc = highQualityModeEnabled ?
-                R.string.toggle_high_quality_description_off :
-                R.string.toggle_high_quality_description_on;
+        int contentDesc =
+                highQualityModeEnabled
+                        ? R.string.toggle_high_quality_description_off
+                        : R.string.toggle_high_quality_description_on;
         mHighQualityToggleButton.setContentDescription(getText(contentDesc));
     }
 

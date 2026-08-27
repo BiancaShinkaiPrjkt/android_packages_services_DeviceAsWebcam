@@ -63,5 +63,11 @@
 
     <dimen name="checkbox_padding">8dp</dimen>
 
+    <dimen name="ui_controls_margin_top">16dp</dimen>
+    <dimen name="ui_controls_margin_bottom">40dp</dimen>
+    <dimen name="ui_controls_button_size">48dp</dimen>
+    <dimen name="ui_controls_button_margin_edge">24dp</dimen>
+    <dimen name="ui_controls_button_margin_zoom">50dp</dimen>
+
     <dimen name="hq_button_min_touch_target_size">48dp</dimen>
 </resources>
