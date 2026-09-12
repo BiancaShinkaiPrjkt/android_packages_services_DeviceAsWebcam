@@ -25,8 +25,8 @@
     <string name="toggle_camera_button_description_front" msgid="4369291922775514034">"切換至前置鏡頭"</string>
     <string name="toggle_high_quality_description_off" msgid="8625616955942340072">"閂高畫質模式"</string>
     <string name="toggle_high_quality_description_on" msgid="2927400982468646409">"開高畫質模式"</string>
-    <string name="hq_warning_dialog_title" msgid="4245418160623595825">"啟用「高畫質」"</string>
-    <string name="hq_warning_dialog_content_1" msgid="8870189305022522710">"「高畫質」會停用電量優化功能，以提升網絡攝影機的畫質。使用此模式可能會大幅耗用電量，令裝置溫度上升。\n\n"<b>"警告："</b>"在裝置溫度高時長時間使用，可能會對此裝置長遠的電池效能造成負面影響。"</string>
+    <string name="hq_warning_dialog_title" msgid="4245418160623595825">"啟用高畫質"</string>
+    <string name="hq_warning_dialog_content_1" msgid="8870189305022522710">"「高畫質」會停用電量優化功能，以提升網絡攝影機的畫質。使用此模式可能會大幅耗用電量，令裝置溫度上升。\n\n"<b>"警告："</b>"在裝置溫度高時長時間使用，可能會對電池效能帶來長遠負面影響。"</string>
     <string name="hq_warning_dialog_dont_show_again" msgid="7968921709482933825">"不要再顯示"</string>
     <string name="hq_warning_dialog_button_enable" msgid="5890505897258617220">"啟用"</string>
     <string name="hq_warning_dialog_button_cancel" msgid="2950039360439347213">"取消"</string>
